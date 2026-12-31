@@ -1,0 +1,45 @@
+/* Starlight in the app's look: ink text and links, lime only where something is marked (the current page).
+   Lime never carries contrast alone, so marked items get black text in both themes. */
+:root {
+  --sl-font: 'Instrument Sans', system-ui, sans-serif;
+  --sl-color-accent-low: #2c3a0c;
+  --sl-color-accent: #c6f135;
+  --sl-color-accent-high: #f1fbcf;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #f1fbcf;
+  --sl-color-accent: #111111;
+  --sl-color-accent-high: #111111;
+}
+h1, h2, h3 { font-family: Archivo, 'Helvetica Neue', sans-serif; }
+
+/* The logo, then "Hilfe" in plain text. */
+.site-title {
+  gap: 8px;
+  font-family: 'Bricolage Grotesque', Archivo, sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--sl-color-white);
+}
+.site-title::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--sl-color-white);
+  border-radius: 3px;
+  background: #c6f135;
+}
+.site-title::after {
+  content: 'Hilfe';
+  font-family: var(--sl-font);
+  font-weight: 500;
+  letter-spacing: normal;
+  color: var(--sl-color-gray-3);
+}
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover,
+.sidebar-content a[aria-current='page']:focus {
+  background: #c6f135;
+  color: #000;
+}
