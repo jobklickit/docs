@@ -13,7 +13,7 @@
 }
 h1, h2, h3 { font-family: Archivo, 'Helvetica Neue', sans-serif; }
 
-/* The logo, then "Hilfe" in plain text. */
+/* The icon, the logo, then "Hilfe" in plain text. */
 .site-title {
   gap: 8px;
   font-family: 'Bricolage Grotesque', Archivo, sans-serif;
@@ -24,11 +24,10 @@ h1, h2, h3 { font-family: Archivo, 'Helvetica Neue', sans-serif; }
 }
 .site-title::before {
   content: '';
-  width: 12px;
-  height: 12px;
-  border: 1.5px solid var(--sl-color-white);
-  border-radius: 3px;
-  background: #c6f135;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: #fff url('/favicon.png') center / cover; /* the icon is black on white, so it stays a tile in dark mode */
 }
 .site-title::after {
   content: 'Hilfe';
