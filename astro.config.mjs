@@ -22,12 +22,20 @@ export default defineConfig({
         starlightOpenAPI([{ base: 'api', schema: './openapi.json', sidebar: { label: 'API-Referenz' } }]),
       ],
       sidebar: [
-        { label: 'Erste Schritte', link: '/' },
-        { label: 'Browser-Erweiterung', link: '/erweiterung/' },
-        { label: 'KI-Assistenten verbinden', link: '/ki-assistenten/' },
-        { label: 'API', link: '/api-zugang/' },
-        { label: 'Offene Jobsuche', link: '/jobsuche/' },
-        ...openAPISidebarGroups,
+        {
+          label: 'Bewerbungen', // the app, app.jobklick.it
+          items: [
+            { label: 'Erste Schritte', link: '/' },
+            { label: 'Browser-Erweiterung', link: '/erweiterung/' },
+            { label: 'KI-Assistenten verbinden', link: '/ki-assistenten/' },
+            { label: 'API', link: '/api-zugang/' },
+            ...openAPISidebarGroups,
+          ],
+        },
+        {
+          label: 'Jobsuche', // jobdata, jobklick.it
+          items: [{ label: 'Offene Jobsuche', link: '/jobsuche/' }],
+        },
       ],
     }),
   ],
